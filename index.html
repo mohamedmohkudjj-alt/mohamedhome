@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>هاوم محمد - شبكة اجتماعية متطورة</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter (حديث) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #3b5bdb, #6e4b9c);
+            --primary-color: #3b5bdb;
+            --secondary-color: #6e4b9c;
+            --bg-gradient-start: #0b1120;
+            --bg-gradient-end: #19233c;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --sidebar-bg: #ffffff;
+            --content-bg: #f8fafd;
+            --text-primary: #1a2639;
+            --text-secondary: #6b7b8f;
+            --border-color: #eef0f3;
+            --input-bg: #f0f2f5;
+            --post-bg: #ffffff;
+            --hover-bg: #f0f2f5;
+            --shadow-color: rgba(59, 91, 219, 0.3);
+        }
+
+        /* الوضع الداكن */
+        body.dark-mode {
+            --primary-gradient: linear-gradient(135deg, #5f7ef2, #8f5fd9);
+            --primary-color: #5f7ef2;
+            --secondary-color: #8f5fd9;
+            --bg-gradient-start: #0f0f1a;
+            --bg-gradient-end: #1a1a2e;
+            --card-bg: rgba(30, 30, 46, 0.95);
+            --sidebar-bg: #1e1e2e;
+            --content-bg: #151521;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0b0;
+            --border-color: #2a2a3c;
+            --input-bg: #2a2a3c;
+            --post-bg: #2a2a3c;
+            --hover-bg: #3a3a4e;
+            --shadow-color: rgba(95, 126, 242, 0.4);
+        }
+
+        /* ثيمات ألوان */
+        body.green-theme {
+            --primary-gradient: linear-gradient(135deg, #10b981, #3b5bdb);
+            --primary-color: #10b981;
+            --secondary-color: #3b5bdb;
+        }
+        body.purple-theme {
+            --primary-gradient: linear-gradient(135deg, #8b5cf6, #ec4899);
+            --primary-color: #8b5cf6;
+            --secondary-color: #ec4899;
+        }
+        body.red-theme {
+            --primary-gradient: linear-gradient(135deg, #ef4444, #f97316);
+            --primary-color: #ef4444;
+            --secondary-color: #f97316;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8px;
+            transition: background 0.3s;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1400px;
+            height: 98vh;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 36px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ========== AUTH ========== */
+        .auth-section {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 10% 20%, rgba(91, 123, 255, 0.15) 0%, transparent 50%);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            background: var(--card-bg);
+            border-radius: 48px;
+            padding: 40px 32px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .auth-header { text-align: center; margin-bottom: 32px; }
+        .auth-header h2 { font-size: 2.2rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .auth-header p { color: var(--text-secondary); }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--text-primary); font-weight: 500; }
+        .input-wrapper { position: relative; display: flex; align-items: center; }
+        .input-wrapper i { position: absolute; right: 16px; color: var(--text-secondary); font-size: 1.1rem; }
+        .input-wrapper input { width: 100%; padding: 14px 45px 14px 20px; border: 2px solid var(--border-color); border-radius: 40px; background: var(--input-bg); color: var(--text-primary); transition: all 0.2s; }
+        .input-wrapper input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 4px var(--shadow-color); }
+
+        .auth-btn { width: 100%; padding: 16px; background: var(--primary-gradient); color: white; border: none; border-radius: 40px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 8px 20px var(--shadow-color); }
+        .auth-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px var(--shadow-color); }
+
+        .auth-switch { text-align: center; margin-top: 25px; color: var(--text-secondary); }
+        .auth-switch a { color: var(--primary-color); text-decoration: none; font-weight: 600; cursor: pointer; }
+
+        .error-message { color: #ef4444; font-size: 0.9rem; margin-top: 5px; text-align: center; }
+
+        /* ========== MAIN APP ========== */
+        .main-section { height: 100%; display: none; }
+        .main-container { display: flex; height: 100%; }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-primary); }
+        .brand i { font-size: 1.8rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .user-profile { position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 5px 10px; border-radius: 40px; transition: background 0.2s; }
+        .user-profile:hover { background: var(--hover-bg); }
+        .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--primary-gradient); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; }
+
+        .profile-dropdown {
+            position: absolute; top: 55px; left: 0; background: var(--sidebar-bg); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); width: 180px; display: none; z-index: 200; border: 1px solid var(--border-color); overflow: hidden;
+        }
+        .profile-dropdown.active { display: block; }
+        .profile-dropdown button, .profile-dropdown a {
+            width: 100%; padding: 12px 15px; border: none; background: none; color: var(--text-primary); text-align: right; display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.95rem; transition: background 0.2s; text-decoration: none;
+        }
+        .profile-dropdown button:hover, .profile-dropdown a:hover { background: var(--hover-bg); }
+        .profile-dropdown i { color: var(--primary-color); width: 20px; }
+
+        .nav-menu { padding: 20px 15px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+        .nav-item { padding: 12px 15px; border-radius: 30px; cursor: pointer; display: flex; align-items: center; gap: 12px; color: var(--text-primary); transition: all 0.2s; }
+        .nav-item i { width: 24px; color: var(--primary-color); }
+        .nav-item:hover, .nav-item.active { background: var(--hover-bg); color: var(--primary-color); }
+
+        .suggestions { padding: 20px 15px; border-top: 1px solid var(--border-color); }
+        .suggestions h4 { color: var(--text-primary); margin-bottom: 15px; font-size: 1rem; }
+        .suggestion-item { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .suggestion-item .avatar { width: 40px; height: 40px; font-size: 1rem; }
+        .suggestion-info { flex: 1; }
+        .suggestion-info h5 { color: var(--text-primary); font-size: 0.95rem; }
+        .suggestion-info p { color: var(--text-secondary); font-size: 0.8rem; }
+        .follow-btn { background: var(--primary-gradient); color: white; border: none; border-radius: 20px; padding: 5px 15px; font-size: 0.8rem; cursor: pointer; }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            background: var(--content-bg);
+            border-left: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        /* الشريط الجانبي الأيمن */
+        .right-sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            flex-shrink: 0;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .right-sidebar h3 { color: var(--text-primary); margin-bottom: 20px; font-size: 1.2rem; }
+
+        /* إنشاء منشور */
+        .create-post { background: var(--post-bg); padding: 20px; border-radius: 30px; margin-bottom: 25px; border: 1px solid var(--border-color); }
+        .create-post-header { display: flex; gap: 15px; margin-bottom: 15px; }
+        .create-post textarea { flex: 1; background: var(--input-bg); border: none; border-radius: 25px; padding: 15px; color: var(--text-primary); resize: none; min-height: 80px; font-family: inherit; }
+        .create-post-footer { display: flex; justify-content: space-between; align-items: center; }
+        .post-attach { display: flex; gap: 15px; }
+        .post-attach button { background: transparent; border: none; color: var(--text-secondary); font-size: 1.2rem; cursor: pointer; padding: 5px; border-radius: 50%; transition: background 0.2s; }
+        .post-attach button:hover { background: var(--hover-bg); color: var(--primary-color); }
+        .publish-btn { background: var(--primary-gradient); color: white; border: none; border-radius: 30px; padding: 10px 30px; font-weight: 600; cursor: pointer; }
+
+        /* المنشور */
+        .post { background: var(--post-bg); padding: 20px; border-radius: 30px; margin-bottom: 20px; border: 1px solid var(--border-color); }
+        .post-header { display: flex; gap: 15px; margin-bottom: 15px; }
+        .post-author { flex: 1; }
+        .post-author h4 { color: var(--text-primary); margin-bottom: 4px; }
+        .post-author span { color: var(--text-secondary); font-size: 0.8rem; }
+        .post-content { color: var(--text-primary); margin-bottom: 20px; line-height: 1.6; }
+        .post-stats { display: flex; gap: 30px; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px; }
+        .post-actions { display: flex; gap: 15px; border-top: 1px solid var(--border-color); padding-top: 15px; }
+        .post-action { flex: 1; background: transparent; border: none; color: var(--text-secondary); padding: 10px; border-radius: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; }
+        .post-action:hover { background: var(--hover-bg); }
+        .post-action.liked { color: #ef4444; }
+
+        /* التعليقات */
+        .comments-section { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border-color); }
+        .comment { display: flex; gap: 10px; margin-bottom: 15px; }
+        .comment .avatar { width: 35px; height: 35px; font-size: 0.9rem; }
+        .comment-content { flex: 1; background: var(--input-bg); border-radius: 20px; padding: 10px 15px; }
+        .comment-content strong { color: var(--text-primary); margin-left: 8px; }
+        .comment-content span { color: var(--text-secondary); font-size: 0.75rem; }
+        .comment-content p { color: var(--text-primary); margin-top: 5px; }
+        .add-comment { display: flex; gap: 10px; margin-top: 15px; }
+        .add-comment input { flex: 1; background: var(--input-bg); border: none; border-radius: 30px; padding: 10px 15px; color: var(--text-primary); }
+        .add-comment button { background: var(--primary-gradient); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; }
+
+        /* ملف شخصي */
+        .profile-header { background: var(--post-bg); border-radius: 30px; padding: 30px; margin-bottom: 25px; text-align: center; border: 1px solid var(--border-color); }
+        .profile-avatar { width: 100px; height: 100px; border-radius: 50%; background: var(--primary-gradient); color: white; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 20px; }
+        .profile-name { color: var(--text-primary); font-size: 1.8rem; margin-bottom: 10px; }
+        .profile-bio { color: var(--text-secondary); margin-bottom: 20px; }
+        .profile-stats { display: flex; justify-content: center; gap: 40px; margin-bottom: 25px; }
+        .profile-stats div { text-align: center; }
+        .profile-stats .count { color: var(--text-primary); font-size: 1.3rem; font-weight: 700; }
+        .profile-stats .label { color: var(--text-secondary); font-size: 0.9rem; }
+        .profile-actions { display: flex; gap: 15px; justify-content: center; }
+        .profile-action-btn { background: var(--primary-gradient); color: white; border: none; border-radius: 30px; padding: 12px 30px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.2s; }
+        .profile-action-btn.secondary { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
+
+        /* إشعارات */
+        .notification { display: flex; align-items: center; gap: 15px; padding: 15px; background: var(--post-bg); border-radius: 30px; margin-bottom: 10px; border: 1px solid var(--border-color); }
+        .notification i { color: var(--primary-color); font-size: 1.3rem; width: 30px; }
+        .notification-content { flex: 1; }
+        .notification-content p { color: var(--text-primary); }
+        .notification-time { color: var(--text-secondary); font-size: 0.75rem; margin-top: 5px; }
+
+        /* مودال الإعدادات */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 1000; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--sidebar-bg); padding: 30px; border-radius: 40px; width: 400px; max-width: 90%; border: 1px solid var(--border-color); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .modal-header h3 { color: var(--text-primary); }
+        .close-btn { background: transparent; border: none; font-size: 1.8rem; color: var(--text-secondary); cursor: pointer; }
+        .settings-section { margin-bottom: 25px; }
+        .settings-section h4 { color: var(--text-primary); margin-bottom: 15px; }
+        .theme-options, .color-options { display: flex; gap: 15px; flex-wrap: wrap; }
+        .theme-btn { flex: 1; min-width: 80px; padding: 12px; border: 2px solid var(--border-color); border-radius: 30px; background: transparent; color: var(--text-primary); font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .theme-btn.active { border-color: var(--primary-color); background: rgba(59,91,219,0.1); }
+        .color-btn { width: 50px; height: 50px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: transform 0.2s; }
+        .color-btn.active { border-color: var(--text-primary); transform: scale(1.1); }
+        .color-btn.blue { background: linear-gradient(135deg, #3b5bdb, #6e4b9c); }
+        .color-btn.green { background: linear-gradient(135deg, #10b981, #3b5bdb); }
+        .color-btn.purple { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+        .color-btn.red { background: linear-gradient(135deg, #ef4444, #f97316); }
+
+        /* زر القائمة للهواتف */
+        .menu-toggle {
+            display: none;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 300;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            cursor: pointer;
+        }
+
+        /* تحسينات متجاوبة */
+        @media (max-width: 992px) {
+            .right-sidebar { display: none; }
+            .sidebar { width: 250px; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; }
+            .sidebar {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 80%;
+                max-width: 320px;
+                height: 100%;
+                z-index: 250;
+                transform: translateX(100%);
+                box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+                border-left: none;
+                border-right: 1px solid var(--border-color);
+            }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { width: 100%; padding: 15px; }
+        }
+
+        @media (max-width: 576px) {
+            .app-container { border-radius: 20px; }
+            .create-post-header { flex-direction: column; }
+            .post-actions { gap: 10px; }
+            .post-action { font-size: 0.9rem; }
+        }
+
+        /* شريط تمرير جميل */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--border-color); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--text-secondary); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- زر القائمة للهواتف -->
+    <div class="menu-toggle" id="menuToggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+
+    <!-- قسم المصادقة -->
+    <div id="authSection" class="auth-section">
+        <div class="auth-card">
+            <!-- نموذج الدخول -->
+            <div id="loginForm">
+                <div class="auth-header"><h2>هاوم محمد</h2><p>تسجيل الدخول</p></div>
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <div class="input-wrapper"><i class="fas fa-user"></i><input type="text" id="loginUsername" placeholder="أدخل اسم المستخدم"></div>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <div class="input-wrapper"><i class="fas fa-lock"></i><input type="password" id="loginPassword" placeholder="*******"></div>
+                </div>
+                <div id="loginError" class="error-message"></div>
+                <button class="auth-btn" onclick="handleLogin()">دخول</button>
+                <div class="auth-switch">ليس لديك حساب؟ <a onclick="toggleAuth(true)">سجل الآن</a></div>
+            </div>
+
+            <!-- نموذج التسجيل -->
+            <div id="registerForm" style="display: none;">
+                <div class="auth-header"><h2>إنشاء حساب</h2></div>
+                <div class="form-group"><label>الاسم الكامل</label><div class="input-wrapper"><i class="fas fa-id-card"></i><input type="text" id="regName" placeholder="محمد أحمد"></div></div>
+                <div class="form-group"><label>اسم المستخدم</label><div class="input-wrapper"><i class="fas fa-at"></i><input type="text" id="regUsername" placeholder="user123"></div></div>
+                <div class="form-group"><label>كلمة المرور</label><div class="input-wrapper"><i class="fas fa-lock"></i><input type="password" id="regPassword" placeholder="*******"></div></div>
+                <div id="registerError" class="error-message"></div>
+                <button class="auth-btn" onclick="handleRegister()">تسجيل</button>
+                <div class="auth-switch">لديك حساب؟ <a onclick="toggleAuth(false)">دخول</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- القسم الرئيسي للتطبيق -->
+    <div id="mainSection" class="main-section">
+        <div class="main-container">
+            <!-- الشريط الجانبي الأيسر -->
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="brand"><i class="fas fa-globe"></i> <span>هاوم محمد</span></div>
+                    <div class="user-profile" onclick="toggleDropdown()">
+                        <div class="avatar" id="navAvatar">U</div>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <button onclick="openSettings()"><i class="fas fa-cog"></i> الإعدادات</button>
+                            <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <div class="nav-item active" onclick="switchPage('feed')"><i class="fas fa-home"></i> الرئيسية</div>
+                    <div class="nav-item" onclick="switchPage('profile')"><i class="fas fa-user"></i> ملفي</div>
+                    <div class="nav-item" onclick="switchPage('notifications')"><i class="fas fa-bell"></i> الإشعارات</div>
+                    <div class="nav-item" onclick="switchPage('messages')"><i class="fas fa-comment-dots"></i> الرسائل</div>
+                </div>
+                <div class="suggestions">
+                    <h4>مقترح لك</h4>
+                    <div id="suggestedUsers"></div>
+                </div>
+            </div>
+
+            <!-- المحتوى الرئيسي -->
+            <div class="main-content" id="mainContent"></div>
+
+            <!-- الشريط الجانبي الأيمن -->
+            <div class="right-sidebar">
+                <h3>آخر النشاطات</h3>
+                <div id="recentActivities"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال الإعدادات -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>الإعدادات</h3>
+                <button class="close-btn" onclick="closeSettings()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="settings-section">
+                <h4>المظهر</h4>
+                <div class="theme-options">
+                    <button class="theme-btn" id="lightThemeBtn" onclick="setTheme('light')">فاتح</button>
+                    <button class="theme-btn" id="darkThemeBtn" onclick="setTheme('dark')">داكن</button>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h4>اللون الأساسي</h4>
+                <div class="color-options">
+                    <div class="color-btn blue" onclick="setColor('blue')" data-color="blue"></div>
+                    <div class="color-btn green" onclick="setColor('green')" data-color="green"></div>
+                    <div class="color-btn purple" onclick="setColor('purple')" data-color="purple"></div>
+                    <div class="color-btn red" onclick="setColor('red')" data-color="red"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ======================== الإعدادات العامة ========================
+    const STORAGE_USERS = 'hm_users';
+    const STORAGE_POSTS = 'hm_posts';
+    const STORAGE_NOTIFICATIONS = 'hm_notifications';
+    const STORAGE_SESSION = 'hm_session';
+    const STORAGE_THEME = 'hm_theme';
+    const STORAGE_COLOR = 'hm_color';
+
+    let users = JSON.parse(localStorage.getItem(STORAGE_USERS)) || [];
+    let posts = JSON.parse(localStorage.getItem(STORAGE_POSTS)) || [];
+    let notifications = JSON.parse(localStorage.getItem(STORAGE_NOTIFICATIONS)) || {};
+    let currentUser = JSON.parse(localStorage.getItem(STORAGE_SESSION)) || null;
+
+    // عناصر واجهة المستخدم
+    const authSection = document.getElementById('authSection');
+    const mainSection = document.getElementById('mainSection');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const loginError = document.getElementById('loginError');
+    const registerError = document.getElementById('registerError');
+    const mainContent = document.getElementById('mainContent');
+    const navAvatar = document.getElementById('navAvatar');
+    const profileDropdown = document.getElementById('profileDropdown');
+    const sidebar = document.getElementById('sidebar');
+    const suggestedDiv = document.getElementById('suggestedUsers');
+    const recentDiv = document.getElementById('recentActivities');
+    const settingsModal = document.getElementById('settingsModal');
+
+    // ======================== إدارة الثيم واللون ========================
+    function loadThemeAndColor() {
+        const savedTheme = localStorage.getItem(STORAGE_THEME) || 'light';
+        const savedColor = localStorage.getItem(STORAGE_COLOR) || 'blue';
+        if (savedTheme === 'dark') document.body.classList.add('dark-mode');
+        else document.body.classList.remove('dark-mode');
+        document.body.classList.remove('green-theme', 'purple-theme', 'red-theme');
+        if (savedColor !== 'blue') document.body.classList.add(`${savedColor}-theme`);
+        updateSettingsUI(savedTheme, savedColor);
+    }
+    function setTheme(theme) {
+        localStorage.setItem(STORAGE_THEME, theme);
+        if (theme === 'dark') document.body.classList.add('dark-mode');
+        else document.body.classList.remove('dark-mode');
+        updateSettingsUI(theme, localStorage.getItem(STORAGE_COLOR) || 'blue');
+    }
+    function setColor(color) {
+        localStorage.setItem(STORAGE_COLOR, color);
+        document.body.classList.remove('green-theme', 'purple-theme', 'red-theme');
+        if (color !== 'blue') document.body.classList.add(`${color}-theme`);
+        updateSettingsUI(localStorage.getItem(STORAGE_THEME) || 'light', color);
+    }
+    function updateSettingsUI(theme, color) {
+        document.getElementById('lightThemeBtn')?.classList.toggle('active', theme === 'light');
+        document.getElementById('darkThemeBtn')?.classList.toggle('active', theme === 'dark');
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.color === color);
+        });
+    }
+    function openSettings() { settingsModal.classList.add('active'); profileDropdown.classList.remove('active'); }
+    function closeSettings() { settingsModal.classList.remove('active'); }
+
+    // ======================== المصادقة ========================
+    function toggleAuth(isReg) {
+        loginForm.style.display = isReg ? 'none' : 'block';
+        registerForm.style.display = isReg ? 'block' : 'none';
+        loginError.innerText = ''; registerError.innerText = '';
+    }
+
+    function handleRegister() {
+        const name = document.getElementById('regName').value.trim();
+        const username = document.getElementById('regUsername').value.trim();
+        const pass = document.getElementById('regPassword').value.trim();
+        if (!name || !username || !pass) return registerError.innerText = 'يرجى ملء جميع الحقول';
+        if (users.some(u => u.username === username)) return registerError.innerText = 'اسم المستخدم موجود';
+        const newUser = { name, username, pass, bio: '', followers: [], following: [], avatar: name[0].toUpperCase() };
+        users.push(newUser);
+        localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+        registerError.style.color = '#10b981';
+        registerError.innerText = 'تم التسجيل! يمكنك الدخول الآن';
+        setTimeout(() => toggleAuth(false), 1500);
+    }
+
+    function handleLogin() {
+        const username = document.getElementById('loginUsername').value.trim();
+        const pass = document.getElementById('loginPassword').value.trim();
+        const user = users.find(u => u.username === username && u.pass === pass);
+        if (!user) return loginError.innerText = 'خطأ في اسم المستخدم أو كلمة المرور';
+        currentUser = user;
+        localStorage.setItem(STORAGE_SESSION, JSON.stringify(currentUser));
+        startApp();
+    }
+
+    function startApp() {
+        authSection.style.display = 'none';
+        mainSection.style.display = 'block';
+        navAvatar.innerText = currentUser.avatar || currentUser.name[0].toUpperCase();
+        loadSidebarData();
+        switchPage('feed');
+    }
+
+    function logout() {
+        localStorage.removeItem(STORAGE_SESSION);
+        location.reload();
+    }
+
+    // ======================== التنقل بين الصفحات ========================
+    function switchPage(page) {
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        event?.currentTarget.classList.add('active');
+        if (page === 'feed') renderFeed();
+        else if (page === 'profile') renderProfile(currentUser.username);
+        else if (page === 'notifications') renderNotifications();
+        else if (page === 'messages') mainContent.innerHTML = '<div style="text-align:center;padding:50px;color:var(--text-secondary)">صفحة الرسائل قيد التطوير</div>';
+    }
+
+    // ======================== الصفحة الرئيسية (المنشورات) ========================
+    function renderFeed() {
+        mainContent.innerHTML = `
+            <div class="create-post">
+                <div class="create-post-header">
+                    <div class="avatar">${currentUser.avatar}</div>
+                    <textarea id="postContent" placeholder="بماذا تفكر يا ${currentUser.name}؟"></textarea>
+                </div>
+                <div class="create-post-footer">
+                    <div class="post-attach">
+                        <button><i class="fas fa-image"></i></button>
+                        <button><i class="fas fa-video"></i></button>
+                    </div>
+                    <button class="publish-btn" onclick="createPost()">نشر</button>
+                </div>
+            </div>
+            <div id="postsList"></div>
+        `;
+        displayPosts();
+    }
+
+    function createPost() {
+        const content = document.getElementById('postContent').value.trim();
+        if (!content) return;
+        const newPost = {
+            id: Date.now(),
+            author: currentUser.username,
+            authorName: currentUser.name,
+            avatar: currentUser.avatar,
+            content: content,
+            likes: [],
+            comments: [],
+            timestamp: new Date().toISOString()
+        };
+        posts.unshift(newPost);
+        localStorage.setItem(STORAGE_POSTS, JSON.stringify(posts));
+        renderFeed();
+    }
+
+    function displayPosts() {
+        const list = document.getElementById('postsList');
+        if (!list) return;
+        list.innerHTML = posts.map(post => {
+            const isLiked = post.likes.includes(currentUser.username);
+            return `
+                <div class="post" data-id="${post.id}">
+                    <div class="post-header">
+                        <div class="avatar">${post.avatar}</div>
+                        <div class="post-author">
+                            <h4>${post.authorName}</h4>
+                            <span>${new Date(post.timestamp).toLocaleString('ar-EG')}</span>
+                        </div>
+                    </div>
+                    <div class="post-content">${post.content}</div>
+                    <div class="post-stats">
+                        <span><i class="fas fa-heart" style="color:#ef4444;"></i> ${post.likes.length}</span>
+                        <span><i class="fas fa-comment"></i> ${post.comments.length}</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action ${isLiked ? 'liked' : ''}" onclick="likePost(${post.id})"><i class="fas fa-heart"></i> إعجاب</button>
+                        <button class="post-action" onclick="toggleComments(${post.id})"><i class="fas fa-comment"></i> تعليق</button>
+                    </div>
+                    <div class="comments-section" id="comments-${post.id}" style="display:none;">
+                        ${renderComments(post.comments)}
+                        <div class="add-comment">
+                            <input type="text" id="comment-${post.id}" placeholder="اكتب تعليقاً...">
+                            <button onclick="addComment(${post.id})"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function likePost(postId) {
+        const post = posts.find(p => p.id === postId);
+        if (!post) return;
+        const index = post.likes.indexOf(currentUser.username);
+        if (index === -1) {
+            post.likes.push(currentUser.username);
+            if (post.author !== currentUser.username) addNotification(post.author, 'like', currentUser.name, postId);
+        } else {
+            post.likes.splice(index, 1);
+        }
+        localStorage.setItem(STORAGE_POSTS, JSON.stringify(posts));
+        displayPosts();
+    }
+
+    function toggleComments(postId) {
+        const div = document.getElementById(`comments-${postId}`);
+        if (div) div.style.display = div.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function addComment(postId) {
+        const input = document.getElementById(`comment-${postId}`);
+        const text = input.value.trim();
+        if (!text) return;
+        const post = posts.find(p => p.id === postId);
+        if (!post) return;
+        const comment = { author: currentUser.name, avatar: currentUser.avatar, text, timestamp: new Date().toISOString() };
+        post.comments.push(comment);
+        if (post.author !== currentUser.username) addNotification(post.author, 'comment', currentUser.name, postId);
+        localStorage.setItem(STORAGE_POSTS, JSON.stringify(posts));
+        displayPosts();
+    }
+
+    function renderComments(comments) {
+        if (comments.length === 0) return '';
+        return comments.map(c => `
+            <div class="comment">
+                <div class="avatar">${c.avatar}</div>
+                <div class="comment-content">
+                    <strong>${c.author}</strong> <span>${new Date(c.timestamp).toLocaleString('ar-EG')}</span>
+                    <p>${c.text}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ======================== الملف الشخصي ========================
+    function renderProfile(username) {
+        const user = users.find(u => u.username === username);
+        if (!user) return;
+        const isCurrent = user.username === currentUser.username;
+        const isFollowing = currentUser.following?.includes(username);
+        const userPosts = posts.filter(p => p.author === username);
+        mainContent.innerHTML = `
+            <div class="profile-header">
+                <div class="profile-avatar">${user.avatar}</div>
+                <h2 class="profile-name">${user.name}</h2>
+                <div class="profile-bio">${user.bio || 'لا توجد سيرة ذاتية'}</div>
+                <div class="profile-stats">
+                    <div><span class="count">${userPosts.length}</span><br><span class="label">منشورات</span></div>
+                    <div><span class="count">${user.followers?.length || 0}</span><br><span class="label">متابعون</span></div>
+                    <div><span class="count">${user.following?.length || 0}</span><br><span class="label">يتابع</span></div>
+                </div>
+                ${!isCurrent ? `
+                    <div class="profile-actions">
+                        <button class="profile-action-btn" onclick="followUser('${username}')">${isFollowing ? 'إلغاء المتابعة' : 'متابعة'}</button>
+                        <button class="profile-action-btn secondary" onclick="switchPage('messages')">مراسلة</button>
+                    </div>
+                ` : ''}
+            </div>
+            <h3 style="color:var(--text-primary); margin-bottom:20px;">منشورات ${user.name}</h3>
+            <div id="userPosts"></div>
+        `;
+        const userPostsDiv = document.getElementById('userPosts');
+        userPostsDiv.innerHTML = userPosts.map(post => `
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar">${post.avatar}</div>
+                    <div><strong>${post.authorName}</strong><br><small>${new Date(post.timestamp).toLocaleString('ar-EG')}</small></div>
+                </div>
+                <div class="post-content">${post.content}</div>
+                <div class="post-stats"><span>❤️ ${post.likes.length}</span> <span>💬 ${post.comments.length}</span></div>
+            </div>
+        `).join('');
+    }
+
+    function followUser(username) {
+        const target = users.find(u => u.username === username);
+        const current = users.find(u => u.username === currentUser.username);
+        if (!target || !current) return;
+        const isFollowing = current.following?.includes(username);
+        if (isFollowing) {
+            current.following = current.following.filter(f => f !== username);
+            target.followers = target.followers.filter(f => f !== currentUser.username);
+        } else {
+            if (!current.following) current.following = [];
+            current.following.push(username);
+            if (!target.followers) target.followers = [];
+            target.followers.push(currentUser.username);
+            addNotification(username, 'follow', currentUser.name);
+        }
+        localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+        currentUser = current;
+        localStorage.setItem(STORAGE_SESSION, JSON.stringify(currentUser));
+        renderProfile(username);
+        loadSidebarData();
+    }
+
+    // ======================== الإشعارات ========================
+    function addNotification(toUser, type, fromName, postId = null) {
+        if (!notifications[toUser]) notifications[toUser] = [];
+        notifications[toUser].unshift({
+            type, fromName, postId, timestamp: new Date().toISOString(), read: false
+        });
+        localStorage.setItem(STORAGE_NOTIFICATIONS, JSON.stringify(notifications));
+    }
+
+    function renderNotifications() {
+        const userNotifs = notifications[currentUser.username] || [];
+        let html = '<h2 style="color:var(--text-primary); margin-bottom:20px;">الإشعارات</h2>';
+        if (userNotifs.length === 0) html += '<p style="color:var(--text-secondary); text-align:center;">لا توجد إشعارات</p>';
+        else {
+            html += userNotifs.map(n => `
+                <div class="notification">
+                    <i class="fas ${n.type === 'like' ? 'fa-heart' : n.type === 'comment' ? 'fa-comment' : 'fa-user-plus'}"></i>
+                    <div class="notification-content">
+                        <p><strong>${n.fromName}</strong> ${n.type === 'like' ? 'أعجب بمنشورك' : n.type === 'comment' ? 'علق على منشورك' : 'بدأ متابعتك'}</p>
+                        <div class="notification-time">${new Date(n.timestamp).toLocaleString('ar-EG')}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        mainContent.innerHTML = html;
+    }
+
+    // ======================== تحميل البيانات الجانبية (اقتراحات، نشاطات) ========================
+    function loadSidebarData() {
+        // اقتراح مستخدمين
+        const others = users.filter(u => u.username !== currentUser.username && !currentUser.following?.includes(u.username));
+        suggestedDiv.innerHTML = others.slice(0, 5).map(u => `
+            <div class="suggestion-item">
+                <div class="avatar">${u.avatar}</div>
+                <div class="suggestion-info">
+                    <h5>${u.name}</h5>
+                    <p>@${u.username}</p>
+                </div>
+                <button class="follow-btn" onclick="followUser('${u.username}')">متابعة</button>
+            </div>
+        `).join('') || '<p style="color:var(--text-secondary)">لا يوجد اقتراحات</p>';
+
+        // آخر النشاطات
+        const recent = posts.slice(0, 5).map(p => `
+            <div class="suggestion-item">
+                <div class="avatar">${p.avatar}</div>
+                <div class="suggestion-info">
+                    <h5>${p.authorName}</h5>
+                    <p>نشر منشوراً جديداً</p>
+                </div>
+            </div>
+        `).join('');
+        recentDiv.innerHTML = recent || '<p style="color:var(--text-secondary)">لا توجد نشاطات</p>';
+    }
+
+    // ======================== دوال مساعدة ========================
+    function toggleDropdown() { profileDropdown.classList.toggle('active'); }
+    function toggleSidebar() { sidebar.classList.toggle('open'); }
+
+    window.onclick = function(e) {
+        if (!e.target.closest('.user-profile')) profileDropdown.classList.remove('active');
+        if (window.innerWidth <= 768 && !e.target.closest('.sidebar') && !e.target.closest('.menu-toggle')) sidebar.classList.remove('open');
+    };
+
+    // التهيئة
+    window.onload = function() {
+        loadThemeAndColor();
+        if (currentUser) startApp();
+        else authSection.style.display = 'flex';
+    };
+</script>
+</body>
+</html>
